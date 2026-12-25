@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>LED Wrestling help</title>
+<style>
+:root { color-scheme: light dark; }
+body { max-width: 44rem; margin: 0 auto; padding: 1.5rem;
+       font: 1.125rem/1.6 Arial, Helvetica, sans-serif; }
+h1, h2, h3 { line-height: 1.2; }
+h2 { margin-top: 2.2rem; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { border: 1px solid; padding: .45rem .7rem; text-align: left;
+         vertical-align: top; }
+li { margin: .4rem 0; }
+</style>
+</head>
+<body>
+<main>
+<h1>LED Wrestling help</h1>
+<nav aria-labelledby="contents">
+<h2 id="contents">On this page</h2>
+<ul>
+<li><a href="#start">Start</a></li>
+<li><a href="#how-to-play">How to play</a></li>
+<li><a href="#keys">Keys</a></li>
+<li><a href="#rules">Rules</a></li>
+<li><a href="#kinds-of-matches">Kinds of matches</a></li>
+<li><a href="#settings">Settings</a></li>
+<li><a href="#menus">Menus</a></li>
+<li><a href="#by-ear">Playing LED Wrestling by ear</a></li>
+</ul>
+</nav>
+<p>A wrestling match on a mat of lights, in the style of old LED handhelds. Walk up to your opponent, reach for them, and then contest in slow beats: control, resist or release. Each one beats one of the others. You hear what your opponent chooses, and answer before the beat ends. You can play it entirely by ear. Sighted players get a mat made of lights. Both play the same game by the same rules. It is an abstract arcade game, and it does not show or teach real wrestling.</p>
+<h2 id="start">Start</h2>
+<p>On Windows, download the installer from the <a href="https://github.com/krperry/led-wrestling/releases/latest">latest release</a> and run it. You do not need Python or an administrator password. The installer is not signed, so Windows may warn about it.</p>
+<p>To run from the source code instead, install <a href="https://docs.astral.sh/uv/">uv</a> and use:</p>
+<pre><code>uv run main.py</code></pre>
+<p>It speaks through JAWS, NVDA or another running screen reader, and uses Windows speech if there is none.</p>
+<p>New to the game? Open Practice, then Learn the sounds. <a href="#by-ear">ACCESSIBILITY.md</a> teaches the whole game by ear.</p>
+<h2 id="how-to-play">How to play</h2>
+<ol><li>Press the Space bar to start. Two low notes say get ready, and a bell says go.</li>
+<li>Walk with the arrow keys toward the shuffling. When it has a double bell in it, press the Space bar to reach.</li>
+<li>Now the contest begins. A wooden block starts each beat. Listen to what your opponent chooses, and answer.</li>
+<li>A push up is control: press X. Three hard knocks are resist: press C. A whistle that falls is release: press the Space bar.</li>
+<li>Win until you hear three bells. Then you have control, and score 2 points. Win 4 beats more, and the hold is complete.</li></ol>
+<h2 id="keys">Keys</h2>
+<table><thead><tr><th scope="col">Key</th><th scope="col">On your feet</th><th scope="col">In a contest or a hold</th></tr></thead><tbody><tr><th scope="row">Arrows</th><td>Walk. Hold one to keep going.</td><td>Nothing: a short sound says so</td></tr>
+<tr><th scope="row">Space bar</th><td>Reach, when you are side by side</td><td>Control</td></tr>
+<tr><th scope="row">X</th><td>Stand firm</td><td>Resist</td></tr>
+<tr><th scope="row">C</th><td>Nothing: a short sound says so</td><td>Release, or slip out</td></tr>
+<tr><th scope="row">Z</th><td>Nothing: a short sound says so</td><td>Strong control, with the advanced moves</td></tr></tbody></table>
+<p>These work at any time, and never change the match:</p>
+<table><thead><tr><th scope="col">Key</th><th scope="col">What it tells</th></tr></thead><tbody><tr><th scope="row">S</th><td>Score and period</td></tr>
+<tr><th scope="row">L</th><td>Where your opponent is, and whether you can reach them</td></tr>
+<tr><th scope="row">E</th><td>Energy, and the balance, or the hold and the grip</td></tr>
+<tr><th scope="row">P</th><td>What is going on, what was chosen, and which keys do something now</td></tr>
+<tr><th scope="row">T</th><td>Time left</td></tr>
+<tr><th scope="row">K</th><td>Numbers of this match</td></tr>
+<tr><th scope="row">Backspace</th><td>The last message again</td></tr>
+<tr><th scope="row">F1</th><td>What to do now. Press it again for the full help page.</td></tr>
+<tr><th scope="row">Escape</th><td>Stop the match and open the game menu</td></tr></tbody></table>
+<h2 id="rules">Rules</h2>
+<ul><li>The mat has 7 columns and 7 rows. There are two periods of 90 seconds, and the points add up.</li>
+<li>After a tie, the next points win.</li>
+<li>A beat or a reach that has begun may still be finished at zero.</li></ul>
+<h3 id="on-your-feet">On your feet</h3>
+<ul><li>A step takes 0.26 seconds.</li>
+<li>You can reach when you are side by side, or one above the other. A reach takes 0.4 seconds, and longer on each level: 2.2 times on easy, 1.7 times on standard and 1.4 times on challenging. The same goes for your opponent.</li>
+<li>If the other side steps away before it ends, the reach finds nobody, and costs 0.6 seconds of balance.</li>
+<li>If it finds them, the contest begins, with one step of balance for the side that reached.</li>
+<li>X stands firm for 0.9 seconds. If a reach meets that, the side that stood firm starts with the better balance.</li>
+<li>If both reach at once, the contest starts even.</li></ul>
+<h3 id="the-three-choices">The three choices</h3>
+<p><strong>Control beats release. Release beats resist. Resist beats control.</strong></p>
+<ul><li>In each beat, both choose once, and may change once. A choice can be heard and seen at once.</li>
+<li>Doing nothing loses to control only, and gives you a rest.</li>
+<li>If one side releases while the other releases too, or does nothing, both come apart.</li>
+<li>What counts is what both have chosen when the beat ends. It does not matter who was first.</li></ul>
+<table><thead><tr><th scope="col">Level</th><th scope="col">A beat lasts</th><th scope="col">Your opponent can answer after about</th><th scope="col">How often they do</th></tr></thead><tbody><tr><th scope="row">Easy</th><td>2.8 seconds</td><td>0.9 seconds</td><td>35 of 100 times</td></tr>
+<tr><th scope="row">Standard</th><td>2.1 seconds</td><td>0.65 seconds</td><td>45 of 100 times</td></tr>
+<tr><th scope="row">Challenging</th><td>1.6 seconds</td><td>0.42 seconds</td><td>85 of 100 times</td></tr></tbody></table>
+<p>Sometimes your opponent also changes without being asked. That is a bluff, and it is more common on the harder levels.</p>
+<h3 id="the-contest">The contest</h3>
+<ul><li>Whoever wins a beat gets one step of balance. At three steps, they take the other side down: 2 points, and they have control.</li>
+<li>A beat won with control also moves both one square. If that leaves the mat, both go back to their places.</li>
+<li>After 8 beats without a takedown, both go back too.</li></ul>
+<h3 id="the-hold">The hold</h3>
+<p>One side has control, the other side is held. The three choices work as before.</p>
+<ul><li><strong>The side with control</strong> must win 4 beats to complete the hold. That is 3 points. In a custom match, it can end the match instead.</li>
+<li><strong>The side that is held</strong> must win 3 beats to get out. Each one also starts the hold again from nothing. If the last one is won with release, it is an escape: 1 point, and both go back to their places. If it is won with control or resist, the hold is turned round: 2 points, and now they have control.</li>
+<li>If the side that is held releases, and the other side releases too or does nothing, that is an escape as well.</li>
+<li>After 12 beats, both go back to their places.</li></ul>
+<h3 id="energy">Energy</h3>
+<table><thead><tr><th scope="col">What</th><th scope="col">Costs</th></tr></thead><tbody><tr><th scope="row">Control</th><td>12</td></tr>
+<tr><th scope="row">Release</th><td>8</td></tr>
+<tr><th scope="row">Resist</th><td>6</td></tr>
+<tr><th scope="row">Strong control</th><td>20</td></tr>
+<tr><th scope="row">A reach</th><td>6</td></tr>
+<tr><th scope="row">Standing firm</th><td>4</td></tr></tbody></table>
+<p>You have at most 100. Each beat gives back 3, and a beat without a choice 12 more. On your feet, you get 9 a second. So you can never be stuck: one beat of rest is enough for the next choice. A change costs as much as a new choice.</p>
+<h3 id="advanced-moves">Advanced moves</h3>
+<ul><li><strong>Strong control</strong> is Z. It counts double, but you must do without it in the next beat. If it loses while you have control, your grip loses two instead of one.</li>
+<li><strong>The bonus zone</strong> is the middle nine squares. A takedown that starts there scores 1 point more. Your steps have a small bell in them there.</li>
+<li>Your opponent uses both too.</li></ul>
+<h3 id="the-opponents">The opponents</h3>
+<ul><li><strong>Granite Joe</strong> stands firm and resists.</li>
+<li><strong>Tumble Reed</strong> slips away whenever they can.</li>
+<li><strong>Big Lantern</strong> always goes for control.</li>
+<li><strong>Mirror Finn</strong> does a bit of everything.</li></ul>
+<p>They follow the same rules, pay the same energy, and react only to what can be seen and heard. They do not know which key you will press.</p>
+<h2 id="kinds-of-matches">Kinds of matches</h2>
+<ul><li><strong>Wrestle the computer:</strong> Granite Joe, standard level.</li>
+<li><strong>Easy match:</strong> the same opponent, with longer beats.</li>
+<li><strong>Challenging match:</strong> Mirror Finn, with the advanced moves.</li>
+<li><strong>Career:</strong> one opponent after the other, until you lose. It gets harder.</li>
+<li><strong>Two players:</strong> both meet the same opponent, one after the other. The better result wins.</li>
+<li><strong>Custom match:</strong> difficulty, opponent, moves, periods, their length, what a complete hold does, and ties.</li>
+<li><strong>Practice:</strong> a lesson step by step, moving around, reaching, the contest, on top, held, and sparring. There are no clocks.</li></ul>
+<h2 id="settings">Settings</h2>
+<p>The game remembers your choices and high scores in <code>%APPDATA%\LED Wrestling</code>.</p>
+<ul><li>Sounds for blind players: on or off. When off, a game has only the arcade sounds and no speech.</li>
+<li>Announcements: full, short or off</li>
+<li>Speakers: stereo or mono. Mono replaces left and right with ticks that you can count.</li>
+<li>Pulse of the opponent: on or off. When off, you hear only their steps, reaches and choices.</li>
+<li>Volumes: a master volume and one for each kind of sound. Each can be turned off.</li>
+<li>Display: brightness, high contrast, full screen. The window can be any size.</li>
+<li>Opening announcement: on, off, or play it now</li>
+<li>Try the sound device again: if it did not open at the start</li>
+<li>Restore the default settings: asks first</li></ul>
+<p>Settings change what you hear and see. They never make the game easier. Your screen reader sets the volume of the speech.</p>
+<h2 id="menus">Menus</h2>
+<p>Use Up and Down Arrow or Tab, then Enter or Right Arrow. Left Arrow or Escape goes back. The mouse also works, but is never needed. Leaving the window stops the game. When you go on, three ticks count you in.</p>
+<h2 id="by-ear">Playing LED Wrestling by ear</h2>
+<p>You need no sight, no stereo and no fast speech to play. The sounds and the picture show the same game at the same moment. Neither tells more than the other, and playing by ear is not an easier game.</p>
+<h3 id="the-first-ten-minutes">The first ten minutes</h3>
+<ol><li>In the main menu, open Practice, then Learn the sounds. Find the three choices of the opponent: a push up, three knocks, and a falling whistle.</li>
+<li>Open Lesson, step by step. It is a whole match, but it stops before each new part and tells you what to do. Each beat lasts 4 seconds, and after it you hear what both chose.</li>
+<li>Open The contest. It goes on beat after beat, as long as you like.</li>
+<li>Open Held, and get out. Then try Sparring.</li></ol>
+<h3 id="the-one-thing-to-learn">The one thing to learn</h3>
+<table><thead><tr><th scope="col">You hear</th><th scope="col">They chose</th><th scope="col">You press</th></tr></thead><tbody><tr><th scope="row">A push up</th><td>Control</td><td>X</td></tr>
+<tr><th scope="row">Three hard, level knocks</th><td>Resist</td><td>C</td></tr>
+<tr><th scope="row">A whistle that falls</th><td>Release</td><td>Space</td></tr></tbody></table>
+<p>The three sounds differ in kind, and not only in their notes. They are the same in every part of the match, and so are the three keys.</p>
+<h3 id="when-to-answer">When to answer</h3>
+<p>Your opponent hears you too. If you answer at once, they may have time to change. You can then change once yourself, but that costs energy again. If you wait for the last quarter of the beat, they have hardly any time left, but neither do you.</p>
+<p>A small tick marks the last quarter. On the easy level, answer when you are sure. On the harder levels, try to answer just before that tick, or just after it.</p>
+<h3 id="who-has-control">Who has control</h3>
+<p>The start of each beat tells it:</p>
+<ul><li><strong>One wooden block:</strong> nobody. This is the contest.</li>
+<li><strong>Two high blocks:</strong> you.</li>
+<li><strong>A low growl:</strong> your opponent.</li></ul>
+<h3 id="finding-your-opponent">Finding your opponent</h3>
+<ul><li><strong>Up and down are notes.</strong> If the shuffle bends up, they are higher up in the picture than you are. If it bends down, lower down. If it does not bend, you are level.</li>
+<li><strong>Left and right are sides,</strong> seen from where you stand.</li>
+<li><strong>Distance is speed.</strong> The shuffle comes faster as you get closer. A double bell in it means that you can reach them.</li></ul>
+<p>Being next to each other corner to corner is not enough. If you hear the shuffle very often but no bell, move one step up or down.</p>
+<h3 id="every-sound">Every sound</h3>
+<table><thead><tr><th scope="col">What it is</th><th scope="col">What you hear</th><th scope="col">In mono</th></tr></thead><tbody><tr><th scope="row">Your step</th><td>A foot on the mat, with the note of the row: low at the bottom, high at the top</td><td>Ticks tell how far from the middle of the mat</td></tr>
+<tr><th scope="row">Your step in the bonus zone</th><td>The same with a small bell</td><td>The same</td></tr>
+<tr><th scope="row">The opponent</th><td>A shuffle with a note in it</td><td>Ticks tell the side</td></tr>
+<tr><th scope="row">The opponent steps closer</th><td>A step, then a higher note</td><td>Ticks tell the side</td></tr>
+<tr><th scope="row">The opponent steps away</th><td>A step, then a lower note</td><td>Ticks tell the side</td></tr>
+<tr><th scope="row">The opponent reaches</th><td>A wobbling rise that ends with the reach</td><td>Ticks tell the side</td></tr>
+<tr><th scope="row">The opponent stands firm</th><td>Two level buzzes</td><td>Ticks tell the side</td></tr>
+<tr><th scope="row">You reach</th><td>Two soft rising notes</td><td>The same</td></tr>
+<tr><th scope="row">You stand firm</th><td>Two soft level notes</td><td>The same</td></tr>
+<tr><th scope="row">Your reach finds nobody</th><td>A soft rush of air</td><td>The same</td></tr>
+<tr><th scope="row">Their reach finds nobody</th><td>A thin rush that falls</td><td>The same</td></tr>
+<tr><th scope="row">The contest begins</th><td>Two thuds. Then rising bells if you start better, falling buzzes if they do, or one bell if it is even.</td><td>The same</td></tr>
+<tr><th scope="row">The last quarter of a beat</th><td>A small high tick</td><td>The same</td></tr>
+<tr><th scope="row">You choose</th><td>The same three sounds as theirs, short and soft</td><td>The same</td></tr>
+<tr><th scope="row">Strong control</th><td>The push up, twice</td><td>The same</td></tr>
+<tr><th scope="row">You win a beat</th><td>A bell, then one bell for each step of balance you have</td><td>The same</td></tr>
+<tr><th scope="row">They win a beat</th><td>A buzz, then one low buzz for each step they have</td><td>The same</td></tr>
+<tr><th scope="row">Nobody wins the beat</th><td>Two soft notes</td><td>The same</td></tr>
+<tr><th scope="row">Both move a square</th><td>A soft scrape</td><td>The same</td></tr>
+<tr><th scope="row">You have control now</th><td>Four rising notes</td><td>The same</td></tr>
+<tr><th scope="row">They have control now</th><td>Four falling notes</td><td>The same</td></tr>
+<tr><th scope="row">Your hold goes on</th><td>Rising bells: one, two, three, four</td><td>The same</td></tr>
+<tr><th scope="row">Their hold goes on</th><td>Rising buzzes: one, two, three, four</td><td>The same</td></tr>
+<tr><th scope="row">A grip gets looser</th><td>A creak, then what is left of it: bells for theirs, buzzes for yours</td><td>The same</td></tr>
+<tr><th scope="row">You escape</th><td>A slide up</td><td>The same</td></tr>
+<tr><th scope="row">They escape</th><td>A slide down</td><td>The same</td></tr>
+<tr><th scope="row">Points for you</th><td>One bell for each point, and a high one</td><td>The same</td></tr>
+<tr><th scope="row">Points for them</th><td>One falling buzz for each point, and a low one</td><td>The same</td></tr>
+<tr><th scope="row">Back to your places</th><td>A referee's whistle</td><td>The same</td></tr>
+<tr><th scope="row">The edge of the mat</th><td>A low thud</td><td>The same</td></tr>
+<tr><th scope="row">The opponent is in your way</th><td>Two low bumps</td><td>The same</td></tr>
+<tr><th scope="row">Not now</th><td>A tiny low buzz</td><td>The same</td></tr>
+<tr><th scope="row">Too tired for that</th><td>Two falling buzzes</td><td>The same</td></tr>
+<tr><th scope="row">Your energy is below 25</th><td>Your heart. It beats faster as you get more tired.</td><td>The same</td></tr>
+<tr><th scope="row">Get ready, and go</th><td>Two low notes, then a bell</td><td>The same</td></tr>
+<tr><th scope="row">10, 5, 3, 2 and 1 seconds left</th><td>A tick</td><td>The same</td></tr>
+<tr><th scope="row">The end of a period</th><td>A low horn</td><td>The same</td></tr></tbody></table>
+<h3 id="resting">Resting</h3>
+<p>When you hear your heart, let one beat go by without a choice. If their choice is resist or release, that costs you nothing or only parts you. If it is control, answer with X: it is the cheapest choice of all.</p>
+<h3 id="exercises">Exercises</h3>
+<ol><li><strong>Name it.</strong> In The contest, say the name of each choice before you press.</li>
+<li><strong>Late on purpose.</strong> In Sparring, answer only after the tick.</li>
+<li><strong>Way out.</strong> In Held, win the first two beats, then get out with C if you can.</li>
+<li><strong>Turn it round.</strong> The same, but win the third beat with Space or X.</li></ol>
+<h3 id="left-and-right-with-one-ear-or-one-speaker">Left and right with one ear or one speaker</h3>
+<p>Choose mono under Speakers in Settings. Ticks then take the place of left and right:</p>
+<ul><li><strong>Low ticks before a sound:</strong> it is to the left.</li>
+<li><strong>High ticks after a sound:</strong> it is to the right.</li>
+<li><strong>How many ticks:</strong> one is near, two is farther, three is far.</li>
+<li><strong>No ticks:</strong> it is straight ahead.</li></ul>
+<h3 id="speech">Speech</h3>
+<p>The game speaks through JAWS, NVDA or another running screen reader, or else Windows speech. Nothing you must react to is ever told by speech alone. When you ask a question during play, the game's sounds get softer for a moment so you can hear the answer.</p>
+<p>Settings, then Announcements, has three choices:</p>
+<ul><li><strong>Full:</strong> every result.</li>
+<li><strong>Short:</strong> fewer words.</li>
+<li><strong>Off:</strong> only what you must act on.</li></ul>
+<p>Backspace says the last message again.</p>
+<h3 id="if-something-is-wrong">If something is wrong</h3>
+<ul><li><strong>No sounds:</strong> open Settings and choose Try the sound device again. Then look at the master volume.</li>
+<li><strong>No speech:</strong> make sure your screen reader is running, and that Sounds for blind players is on.</li>
+<li><strong>One sound hides another:</strong> turn that kind of sound down under Settings, then Volumes.</li>
+<li><strong>Lost in a game:</strong> press Escape. Everything stops, and stays stopped until you go on.</li></ul>
+<h3 id="what-has-not-been-tested">What has not been tested</h3>
+<p>The automatic tests check that sounds match the game, and that a scripted player can play using only the sounds. When this was written, no blind person had tested version 1.0.0. Nor had it been tried with each screen reader, or by a person judging whether the sounds are pleasant and easy to tell apart. Please report what you find at <a href="https://github.com/krperry/led-wrestling/issues">the project's issues page</a>.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,20 @@
+[project]
+name = "led-wrestling"
+version = "1.0.0"
+description = "Accessible wrestling game made of LED lights"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = [
+    "accessible-output2",
+    "numpy",
+    "pygame-ce",
+]
+
+[dependency-groups]
+build = [
+    "pyinstaller>=6.22.3",
+]
+dev = ["pytest"]
+
+[tool.uv]
+package = false
