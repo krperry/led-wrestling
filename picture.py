@@ -6,8 +6,8 @@ from game import (COLUMNS, CONTEST, EDGE, FULL, GRIP, HOLD, HOLD_COUNT,
 from panel import BLACK, RED, WHITE, YELLOW, Panel
 
 BLUE, GREEN, LINE = (90, 170, 255), (90, 230, 130), (90, 120, 160)
-MARKS = {"control": "triangle", "resist": "square", "release": "diamond",
-         "strong": "triangle"}
+MARKS = {"control": "up", "resist": "square", "release": "diamond",
+         "strong": "up"}
 
 
 class Mat(Panel):

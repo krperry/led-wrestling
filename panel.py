@@ -98,6 +98,8 @@ class Panel:
                 (x + dx * size, y + dy * size),
                 (x - dx * size + dy * size, y - dy * size + dx * size),
                 (x - dx * size - dy * size, y - dy * size - dx * size)))
+        else:
+            raise ValueError(f"no such shape: {shape}")
 
     def digits(self, surface, x, y, text, size=20) -> None:
         """Seven-segment numbers with the top left corner at x, y."""

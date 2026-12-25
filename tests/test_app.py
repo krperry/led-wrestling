@@ -413,6 +413,17 @@ def test_every_kind_of_match_starts_and_draws(app):
                 for _ in range(10):
                     run_for(app, 0.5)
                     app.draw()
-    into(app, 0, advanced=True)
-    app.game.choose(1, STRONG)
+
+
+def test_every_choice_has_its_own_shape(app):
+    seen = []
+    for choice in (CONTROL, RESIST, RELEASE):
+        into(app, 0, advanced=True)
+        app.game.choose(1, choice)
+        page = pygame.Surface((1200, 900))
+        app.panel.draw(page, app.game)
+        seen.append([page.get_at((x, y))[:3] for x in range(910, 1010)
+                     for y in range(260, 340, 4)])
+    assert seen[0] != seen[1] != seen[2] != seen[0]
+    app.game.choose(0, STRONG)
     app.draw()
