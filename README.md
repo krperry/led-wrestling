@@ -179,12 +179,28 @@ The game remembers what you chose, also the next time you start it.
 - **Easy match:** the same opponent, with longer beats.
 - **Challenging match:** Mirror Finn, with the advanced moves.
 - **Career:** one opponent after the other, until you lose. It gets harder.
-- **Two players:** both meet the same opponent, one after the other. The
+- **Two players, one after the other:** both meet the same opponent. The
   better result wins.
 - **Custom match:** difficulty, opponent, moves, periods, their length, what a
   complete hold does, and ties.
 - **Practice**, in Options: a lesson step by step, moving around, reaching,
   the contest, on top, held, and sparring. There are no clocks.
+
+## Options
+
+The Custom match and the match for two players use these. Practice uses the
+Difficulty and the Moves. The other matches have settings of their own.
+
+- **Difficulty:** easy; standard; challenging. At first easy.
+- **Opponent:** Granite Joe; Tumble Reed; Big Lantern; Mirror Finn. At first
+  Granite Joe.
+- **Moves:** simple; advanced. At first simple.
+- **Periods:** 1, 2 or 3. At first 2.
+- **Seconds in a period:** 60, 90 or 120. At first 90.
+- **A complete hold:** 3 points; wins the match. At first 3 points.
+- **Tied matches:** next points win; stay a tie. At first next points win.
+- **Practice:** Lesson, step by step; Moving around; Reaching; The contest; On
+  top; Held; Sparring; Practice guide.
 
 ## Settings
 

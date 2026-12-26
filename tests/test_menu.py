@@ -1,10 +1,11 @@
 """The main menu: Play, the type of game, the game, and its options."""
 import pygame
 import pytest
-from helpers import make_app
+from helpers import ROOT, make_app
 
 import main
-from gamemenu import DRILLS, ORIGINAL, TYPE, choices, game_line
+from gamemenu import (DRILLS, ORIGINAL, THE_ORIGINAL, TYPE, choices,
+                      game_line)
 
 GAMES = main.App.GAMES
 LAST = ["Options", "High scores", "Settings", "Help"]
@@ -99,3 +100,13 @@ def test_restoring_the_defaults_restores_the_menu(app):
     assert app.pages["Options"] == main.App.GAME_OPTIONS[first]
     app.key(pygame.K_ESCAPE)             # back to the line that led here
     assert app.spoken[-1] == "Main menu. Settings"
+
+
+def test_the_readme_names_all_that_the_menus_offer():
+    text = " ".join((ROOT / "README.md").read_text(encoding="utf-8")
+                    .replace("**", "").split()).lower()
+    names = [name for _, name in ALL if name != THE_ORIGINAL]
+    names += [line for lines in main.App.GAME_OPTIONS.values()
+              for line in lines]
+    names += main.App.PAGES[DRILLS]
+    assert not [name for name in names if name.lower() not in text]
