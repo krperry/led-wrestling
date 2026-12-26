@@ -6,6 +6,7 @@ from game import (ANSWER, COLUMNS, CONTEST, CONTROL, COST, DOWN, FULL, GRIP,
                   HOLD, HOLD_COUNT, LEFT, LEVELS, LOW, MIDDLE, NEUTRAL,
                   OVER, READY, RELEASE, RESIST, RIGHT, ROWS, SET, SHIFT,
                   SHOW, STRONG, STYLES, UP, Game, Rules, kind)
+from gamemenu import DRILLS, EXTENDED, GameMenu, choices
 from picture import Mat
 from shell import LEARN, ON_OFF, QUIZ, VOLUMES, Shell, plural
 
@@ -80,8 +81,8 @@ GUIDE = [
     "and what would have won.",
     "On top, and Held: the same, but one of you has control.",
     "Sparring: a whole match with an easy opponent and no clock.",
-    "Beats in practice are as long as the Difficulty of the custom match "
-    "says. Choose easy first.",
+    "Beats in practice are as long as the Difficulty in Options says. "
+    "Choose easy first.",
 ]
 LESSON_TEXT = {
     CONTEST: "Now the contest. After each wooden block, listen to your "
@@ -95,14 +96,20 @@ LESSON_TEXT = {
               "X, you turn it round. Press Space to go on."}
 
 
-class App(Shell):
-    NAME, VERSION = "LED Wrestling", "1.0.0"
+class App(GameMenu, Shell):
+    NAME, VERSION = "LED Wrestling", "1.1.0"
     CHANNELS = {
         "player": "Player volume", "rival": "Opponent volume",
         "choice": "Choice volume", "beat": "Beat volume",
         "result": "Result volume", "heart": "Energy volume",
         "clock": "Clock volume", "arcade": "Bell volume"}
+    GAMES = {EXTENDED: ("Wrestle the computer", "Easy match",
+                        "Challenging match", CAREER, TWO, "Custom match")}
+    GAME_OPTIONS = {EXTENDED: ["Difficulty", "Opponent", "Moves", "Periods",
+                               "Seconds in a period", "A complete hold",
+                               "Tied matches", DRILLS]}
     OPTIONS = {
+        **choices(GAMES),
         "Difficulty": (tuple(LEVELS), "easy"),
         "Opponent": (tuple(style.title for style in STYLES),
                      STYLES[0].title),
@@ -123,17 +130,10 @@ class App(Shell):
         "Pulse of the opponent": (ON_OFF, "on")}
     ALWAYS = ("arcade", "result")
     PAGES = {
-        "Main menu": ["Wrestle the computer", "Easy match",
-                      "Challenging match", CAREER, TWO, "Custom match",
-                      "Practice", "High scores", "Settings", "Help"],
-        "Custom match": ["Start the custom match", "Difficulty", "Opponent",
-                         "Moves", "Periods", "Seconds in a period",
-                         "A complete hold", "Tied matches"],
-        "Practice": [LESSON, "Moving around", "Reaching", "The contest",
-                     "On top", "Held", "Sparring", LEARN, QUIZ,
-                     "Practice guide"],
+        DRILLS: [LESSON, "Moving around", "Reaching", "The contest",
+                 "On top", "Held", "Sparring", "Practice guide"],
         "Settings": ["Pulse of the opponent"],
-        "Help": [LEARN, "How to play", "Full help page", "About"],
+        "Help": [LEARN, QUIZ, "How to play", "Full help page", "About"],
         "Game menu": ["Go on with the game", AGAIN, "Settings", "Help",
                       "Leave the game"]}
     VOLUME_LINES = tuple(CHANNELS.values())
@@ -210,6 +210,7 @@ class App(Shell):
                 c["Difficulty"], 3, c["Moves"] == "advanced", drill=name),
                 words)
         return {
+            "Play": self.play_chosen,
             "Wrestle the computer": lambda: self.start(
                 Rules(), "", "standard"),
             "Easy match": lambda: self.start(Rules("easy"), "Easy match. "),
@@ -221,7 +222,7 @@ class App(Shell):
                 self.custom_rules(), "Two players. Both meet the same "
                 "opponent, one after the other. Player 1 begins. ",
                 turns=[]),
-            "Start the custom match": lambda: self.start(
+            "Custom match": lambda: self.start(
                 self.custom_rules(), "Custom match. "),
             LESSON: lambda: self.start(
                 Rules("easy", 3, drill="lesson"), "The lesson. Walk with the "

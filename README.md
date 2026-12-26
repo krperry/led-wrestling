@@ -23,7 +23,7 @@ and use:
 It speaks through JAWS, NVDA or another running screen reader, and uses
 Windows speech if there is none.
 
-New to the game? Open Practice, then Learn the sounds.
+New to the game? Open Help, then Learn the sounds.
 [ACCESSIBILITY.md](ACCESSIBILITY.md) teaches the whole game by ear.
 
 ## How to play
@@ -162,6 +162,17 @@ rest is enough for the next choice. A change costs as much as a new choice.
 They follow the same rules, pay the same energy, and react only to what can be
 seen and heard. They do not know which key you will press.
 
+## Choose a game
+
+The main menu has these lines, in this order:
+
+1. **Play** starts the chosen game at once.
+2. **Game** chooses which one that is.
+3. **Options** has the choices of the custom match and the practice.
+4. **High scores**, **Settings** and **Help** come last.
+
+The game remembers what you chose, also the next time you start it.
+
 ## Kinds of matches
 
 - **Wrestle the computer:** Granite Joe, standard level.
@@ -172,8 +183,8 @@ seen and heard. They do not know which key you will press.
   better result wins.
 - **Custom match:** difficulty, opponent, moves, periods, their length, what a
   complete hold does, and ties.
-- **Practice:** a lesson step by step, moving around, reaching, the contest,
-  on top, held, and sparring. There are no clocks.
+- **Practice**, in Options: a lesson step by step, moving around, reaching,
+  the contest, on top, held, and sparring. There are no clocks.
 
 ## Settings
 
@@ -246,6 +257,7 @@ line](https://cli.github.com/).
 - `game.py`: the rules, with no sound, picture or keys
 
 - `engine.py`: the steady clock under the rules
+- `gamemenu.py`: the main menu, with the games and their options
 - `main.py`: this game's keys, words and use of sounds
 - `shell.py`: menus, speech, settings and the window
 - `sounds.py` and `waves.py`: every sound, made from arithmetic

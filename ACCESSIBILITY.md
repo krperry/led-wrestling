@@ -6,11 +6,11 @@ other, and playing by ear is not an easier game.
 
 ## The first ten minutes
 
-1. In the main menu, open Practice, then Learn the sounds. Find the three
-   choices of the opponent: a push up, three knocks, and a falling whistle.
-2. Open Lesson, step by step. It is a whole match, but it stops before each
-   new part and tells you what to do. Each beat lasts 4 seconds, and after it
-   you hear what both chose.
+1. In the main menu, open Help, then Learn the sounds. Find the three choices
+   of the opponent: a push up, three knocks, and a falling whistle.
+2. In Options, open Practice, then Lesson, step by step. It is a whole match,
+   but it stops before each new part and tells you what to do. Each beat
+   lasts 4 seconds, and after it you hear what both chose.
 3. Open The contest. It goes on beat after beat, as long as you like.
 4. Open Held, and get out. Then try Sparring.
 

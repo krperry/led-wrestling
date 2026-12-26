@@ -3,6 +3,13 @@
 The version is in `main.py` and `pyproject.toml`, and a test checks that they
 match.
 
+## 1.1.0, 25 December 2026
+
+- The menu is simpler. Play starts the chosen game at once. The line Game
+  after it chooses another one.
+- The choices of the custom game and the practice are in Options now, and the
+  sound lessons and the sound quiz are in Help.
+
 ## 1.0.0, 25 December 2026
 
 The first version. The automatic tests pass, but blind players have not tested

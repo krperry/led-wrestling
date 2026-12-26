@@ -1,6 +1,6 @@
 [project]
 name = "led-wrestling"
-version = "1.0.0"
+version = "1.1.0"
 description = "Accessible wrestling game made of LED lights"
 license = "MIT"
 requires-python = ">=3.10"

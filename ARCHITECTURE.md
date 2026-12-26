@@ -11,6 +11,7 @@ everything else.
 | `sounds.py` | this game's sounds | `waves.py` |
 | `panel.py` | lights, digits, menus and captions | nothing else |
 | `picture.py` | this game's field | `game.py`, `panel.py` |
+| `gamemenu.py` | the main menu: games and options by type | nothing else |
 | `shell.py` | menus, speech, settings, sound channels, main loop | `sounds.py`, `panel.py` |
 | `main.py` | this game's keys, words, menus and use of sounds | all of them |
 

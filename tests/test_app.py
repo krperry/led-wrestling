@@ -402,17 +402,16 @@ def test_the_custom_match(app):
 
 
 def test_every_kind_of_match_starts_and_draws(app):
-    for page in ("Main menu", "Custom match", "Practice"):
-        for line in main.App.PAGES[page]:
-            if line in app.actions():
-                app.leave_game()
-                app.page, app.choice = page, main.App.PAGES[page].index(line)
-                app.key(pygame.K_RETURN)
-                assert app.page == "game", line
-                press(app, pygame.K_SPACE)
-                for _ in range(10):
-                    run_for(app, 0.5)
-                    app.draw()
+    for line in [*main.App.GAMES[main.EXTENDED],
+                 *main.App.PAGES[main.DRILLS]]:
+        if line in app.actions():
+            app.leave_game()
+            app.actions()[line]()
+            assert app.page == "game", line
+            press(app, pygame.K_SPACE)
+            for _ in range(10):
+                run_for(app, 0.5)
+                app.draw()
 
 
 def test_every_choice_has_its_own_shape(app):
