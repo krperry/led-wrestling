@@ -3,6 +3,12 @@
 The version is in `main.py` and `pyproject.toml`, and a test checks that they
 match.
 
+## 1.2.0, 29 December 2026
+
+- Settings has a new line, Game sounds. Three kinds of sound can now each be
+  on or off: the opening announcement, the sounds for blind players, and the
+  game sounds. Turning one off never changes the other two.
+
 ## 1.1.0, 25 December 2026
 
 - The menu is simpler. Play starts the chosen game at once. The line Game

@@ -140,7 +140,7 @@ Backspace says the last message again.
 ## If something is wrong
 
 - **No sounds:** open Settings and choose Try the sound device again. Then
-  look at the master volume.
+  look at Sounds for blind players, Game sounds and the master volume.
 - **No speech:** make sure your screen reader is running, and that Sounds for
   blind players is on.
 - **One sound hides another:** turn that kind of sound down under Settings,
