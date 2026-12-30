@@ -16,6 +16,8 @@ from typing import Any, Callable
 
 import pygame
 
+import gamepad
+import gamepad_keys
 import sounds
 import waves
 from panel import HEIGHT, WIDTH, Panel
@@ -889,6 +891,7 @@ def self_test(app_class: type[Shell], path: str) -> bool:
     check("announcement", lambda: pygame.mixer.Sound(
         str(ASSETS / "welcome.wav")).get_length())
     check("sound device", lambda: pygame.mixer.get_init() or 1 / 0)
+    check("game controllers", lambda: gamepad.READY or 1 / 0)
     try:
         import accessible_output2
         from accessible_output2 import outputs
@@ -909,4 +912,5 @@ def self_test(app_class: type[Shell], path: str) -> bool:
 def main(app_class: type[Shell]) -> None:
     if len(sys.argv) == 3 and sys.argv[1] == "--self-test":
         sys.exit(self_test(app_class, sys.argv[2]))
+    gamepad.install(gamepad_keys.folder_of(app_class.NAME))
     app_class().run()
