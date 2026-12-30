@@ -3,7 +3,7 @@
 The version is in `main.py` and `pyproject.toml`, and a test checks that they
 match.
 
-## Not released yet
+## 1.3.0, 30 December 2026
 
 - Works with a game controller, in the menus and in the games. The part Game
   controller in the help tells what each button does, and so does Controller
