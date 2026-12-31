@@ -44,7 +44,8 @@ class GameMenu:
         line = game_line(self.game_type, self.GAMES)
         return ["Play", *(each for each in (TYPE, line)
                           if each in self.options),
-                "Options", "High scores", "Settings", "Help"]
+                "Options", "High scores", "Settings", "Help",
+                *self.alone_lines()]
 
     def match_menus(self) -> None:
         old, new = self.pages.get("Main menu", []), self.main_lines()

@@ -52,7 +52,7 @@ def test_every_menu_line_leads_somewhere(app):
     known = {*app.pages, *app.TEXTS, *app.options, *app.actions(),
              shell.LEARN, shell.QUIZ, "High scores", shell.REPLAY,
              shell.RESTORE, shell.TRY_SOUND, "Go on with the game",
-             "Leave the game", "Full help page"}
+             "Leave the game", "Full help page", *app.extras.actions()}
     for page, lines in app.pages.items():
         assert not set(lines) - known, page
 

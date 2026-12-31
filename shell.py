@@ -10,7 +10,7 @@ import random
 import sys
 import tempfile
 import time
-import webbrowser
+import webbrowser                        # noqa: F401 (tests replace it)
 from pathlib import Path
 from typing import Any, Callable
 
@@ -19,6 +19,8 @@ import pygame
 import gamepad
 import gamepad_keys
 import sounds
+import speech
+import together
 import waves
 from panel import HEIGHT, WIDTH, Panel
 
@@ -48,7 +50,8 @@ COMMON = {
     "Announcer volume": (VOLUMES, "100"),
     "Light brightness": (("dim", "regular", "bright"), "regular"),
     "High contrast": (ON_OFF, "off"),
-    "Full screen": (ON_OFF, "off")}
+    "Full screen": (ON_OFF, "off"),
+    **together.options()}                # for game controllers
 HOW = {LEARN: " Press Enter to hear each one.",
        QUIZ: " Listen, then choose what you heard. Space plays it again."}
 READ_ON = " Press Down Arrow for the next part."
@@ -74,23 +77,7 @@ def make_speaker() -> tuple[Callable, Callable, Callable]:
     Returns three functions: speak, whether a screen reader is running (as
     opposed to plain Windows speech), and be quiet.
     """
-    try:
-        from accessible_output2.outputs.auto import Auto
-        auto = Auto()
-
-        def reader_running():
-            output = auto.get_first_available_output()
-            return output is not None and output.name != "sapi5"
-
-        def hush():
-            output = auto.get_first_available_output()
-            if hasattr(output, "silence"):
-                output.silence()
-        return auto.speak, reader_running, hush
-    except Exception as error:
-        print("No speech available:", error, file=sys.stderr)
-        return ((lambda text, interrupt=True: print(text)), lambda: False,
-                lambda: None)
+    return speech.make_speaker()
 
 
 def load(path: Path) -> dict:
@@ -104,13 +91,7 @@ def load(path: Path) -> dict:
 
 def save(path: Path, data: dict) -> None:
     """Write a new file, then swap it in, so a crash cannot damage it."""
-    try:
-        path.parent.mkdir(parents=True, exist_ok=True)
-        new = path.with_suffix(".new")
-        new.write_text(json.dumps(data, indent=1), encoding="utf-8")
-        os.replace(new, path)
-    except OSError:
-        pass                             # it still works for this session
+    together.save_file(path, data)
 
 
 class Shell:
@@ -156,16 +137,27 @@ class Shell:
     def __init__(self, speak=None, reader=lambda: True, hush=lambda: None,
                  rng: random.Random | None = None, panel=Panel):
         self.folder = self.FOLDER or DATA / self.NAME
-        self.options = {**self.OPTIONS, **COMMON}
+        self.options = {**self.OPTIONS, **COMMON, **together.look_option()}
+        # Alone, a game has lines for updates and reports. The pack has them
+        # for the games inside it.
+        self.extras = together.Extras(
+            self, self.NAME, self.VERSION,
+            gamepad_keys.folder_of(self.NAME)) if together.alone() else None
+        self.own: set[str] = set()       # lines that do not follow the pack
         self.pages = {
             **self.PAGES,
             "Settings": [INDICATORS, GAME_SOUNDS, "Announcements", "Speakers",
                          "Volumes",
-                         *self.PAGES.get("Settings", []), "Display",
-                         "Opening announcement", REPLAY, TRY_SOUND, RESTORE],
+                         *self.PAGES.get("Settings", []),
+                         *together.options(), "Display",
+                         "Opening announcement", REPLAY, TRY_SOUND,
+                         *together.look_option(), RESTORE],
             "Volumes": ["Master volume", *self.VOLUME_LINES, "Menu volume",
                         "Announcer volume"],
             "Display": ["Light brightness", "High contrast", "Full screen"]}
+        if self.extras:
+            self.pages["Help"] = [*self.pages["Help"], together.REPORT,
+                                  together.FOLDER]
         self.chosen = self.load_options()
         self.records = self.load_records()
         self.rng = rng or random.Random()
@@ -234,7 +226,7 @@ class Shell:
         if self.is_on("Full screen"):
             self.window = pygame.display.set_mode((0, 0), pygame.FULLSCREEN)
             return
-        desktop = pygame.display.get_desktop_sizes()[0]
+        desktop = together.screen_size()
         height = min(HEIGHT, int(desktop[1] * 0.86))
         self.window = pygame.display.set_mode(
             (height * WIDTH // HEIGHT, height), pygame.RESIZABLE)
@@ -286,8 +278,15 @@ class Shell:
     def load_options(self) -> dict[str, str]:
         """The saved choices. Anything senseless gets its default."""
         saved = load(self.folder / "settings.json")
-        return {name: saved[name] if saved.get(name) in values else default
-                for name, (values, default) in self.options.items()}
+        follow, self.own = together.open_choices(saved)
+        found = {name: saved[name] if saved.get(name) in values else default
+                 for name, (values, default) in self.options.items()}
+        return {**found, **{name: value for name, value in follow.items()
+                            if name in found}}
+
+    def save_options(self) -> None:
+        save(self.folder / "settings.json", together.to_save(
+            self.chosen, self.own, load(self.folder / "settings.json")))
 
     def load_records(self) -> dict[str, float]:
         saved = load(self.folder / "scores.json")
@@ -297,6 +296,15 @@ class Shell:
 
     def is_on(self, name: str) -> bool:
         return self.chosen[name] == "on"
+
+    def extras_on(self, name: str) -> bool:
+        """The same, for together.py and gamepad.py."""
+        value = self.chosen.get(name) or together.plain_values()[name]
+        return value == "on"
+
+    def alone_lines(self) -> list[str]:
+        """The end of the main menu of a game that is installed alone."""
+        return [together.CHECK] if self.extras else []
 
     @property
     def indicators(self) -> bool:
@@ -320,10 +328,16 @@ class Shell:
 
     def set_option(self, name: str, value: str) -> None:
         self.chosen[name] = value
-        save(self.folder / "settings.json", self.chosen)
+        self.keep_own(name)
+        self.save_options()
         if name == "Full screen":
             self.open_window()
         self.drawn = None
+
+    def keep_own(self, name: str) -> None:
+        """The player chose this here, so it stops following the pack."""
+        if name in together.plain_values():
+            self.own.add(name)
 
     def keep_record(self, name: str, value: float) -> str:
         """Keep a new high score. Returns words about it, or nothing."""
@@ -456,7 +470,7 @@ class Shell:
         self.speak(text, reader=True)
 
     def open_help_page(self) -> None:
-        if not webbrowser.open((ASSETS / "help.html").as_uri()):
+        if not together.open_page((ASSETS / "help.html").as_uri()):
             self.say("Could not open the web browser. Choose Help in the "
                      "main menu.", reader=True)
 
@@ -599,7 +613,8 @@ class Shell:
             return [value[0].upper() + value[1:] + ", selected"
                     * (value == now)
                     for value in self.options[self.page][0]]
-        return [self.option_text(line) if line in self.options else line
+        return [self.option_text(line) if line in self.options
+                else self.extras.words(line) if self.extras else line
                 for line in self.pages[self.page]]
 
     def menu_key(self, key: int) -> None:
@@ -665,7 +680,8 @@ class Shell:
                    TRY_SOUND: self.retry_sound,
                    RESTORE: lambda: self.ask(
                        "Put all the settings back to their defaults?",
-                       self.restore), **self.actions()}
+                       self.restore), **self.actions(),
+                   **(self.extras.actions() if self.extras else {})}
         if line in actions:
             actions[line]()
         elif line in self.options and self.options[line][0] == ON_OFF:
@@ -687,7 +703,11 @@ class Shell:
     def restore(self) -> None:
         self.chosen = {name: default
                        for name, (_, default) in self.options.items()}
-        save(self.folder / "settings.json", self.chosen)
+        self.own.clear()
+        self.chosen.update({name: value for name, value in
+                            together.start_values().items()
+                            if name in self.options})
+        self.save_options()
         self.open_window()
         self.drawn = None
         self.say("All settings are back to their defaults.", always=True)
@@ -912,5 +932,5 @@ def self_test(app_class: type[Shell], path: str) -> bool:
 def main(app_class: type[Shell]) -> None:
     if len(sys.argv) == 3 and sys.argv[1] == "--self-test":
         sys.exit(self_test(app_class, sys.argv[2]))
-    gamepad.install(gamepad_keys.folder_of(app_class.NAME))
-    app_class().run()
+    together.run(app_class, app_class.NAME, app_class.VERSION,
+                 gamepad_keys.folder_of(app_class.NAME))

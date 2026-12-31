@@ -8,7 +8,8 @@ from gamemenu import (DRILLS, ORIGINAL, THE_ORIGINAL, TYPE, choices,
                       game_line)
 
 GAMES = main.App.GAMES
-LAST = ["Options", "High scores", "Settings", "Help"]
+LAST = ["Options", "High scores", "Settings", "Help",
+        "Check for updates"]
 ALL = [(kind, name) for kind, names in GAMES.items() for name in names]
 
 
