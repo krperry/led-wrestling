@@ -97,7 +97,7 @@ LESSON_TEXT = {
 
 
 class App(GameMenu, Shell):
-    NAME, VERSION = "LED Wrestling", "1.3.0"
+    NAME, VERSION = "LED Wrestling", "1.4.0"
     CHANNELS = {
         "player": "Player volume", "rival": "Opponent volume",
         "choice": "Choice volume", "beat": "Beat volume",

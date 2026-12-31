@@ -13,6 +13,8 @@ everything else.
 | `picture.py` | this game's field | `game.py`, `panel.py` |
 | `gamemenu.py` | the main menu: games and options by type | nothing else |
 | `shell.py` | menus, speech, settings, sound channels, main loop | `sounds.py`, `panel.py` |
+| `together.py` | what the game shares with the pack: settings, reports, updates |
+| `crashlog.py`, `speech.py`, `dialog.py`, `updates.py` | the log, safe speech, questions with buttons, new versions |
 | `main.py` | this game's keys, words, menus and use of sounds | all of them |
 
 `engine.py`, `waves.py`, `panel.py` and `shell.py` are the same, apart from
