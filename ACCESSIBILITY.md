@@ -135,7 +135,7 @@ Settings, then Announcements, has three choices:
 - **Short:** fewer words.
 - **Off:** only what you must act on.
 
-Backspace says the last message again.
+Backspace or Grave, the key above Tab, says the last message again.
 
 ## If something is wrong
 

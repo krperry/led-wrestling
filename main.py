@@ -63,11 +63,11 @@ HELP = [
     "costs 20, and you must do without it in the next beat. If it loses "
     "while you hold them, your grip loses two. A takedown in the middle nine "
     "squares scores 1 point more.",
-    "To ask: S for the score, L for where your opponent is, E for energy, "
-    "balance and hold, P for what you can do now, T for the time, and K for "
+    "To ask: S for the score, D for where your opponent is, E for energy, "
+    "balance and hold, G for what you can do now, T for the time, and K for "
     "numbers.",
-    "Backspace says the last message again. Escape stops the match. F1 tells "
-    "you what to do now.",
+    "Backspace or Grave, the key above Tab, says the last message again. "
+    "Escape stops the match. F1 tells you what to do now.",
 ]
 GUIDE = [
     "Start with Learn the sounds. The three choices of the opponent matter "
@@ -97,7 +97,7 @@ LESSON_TEXT = {
 
 
 class App(GameMenu, Shell):
-    NAME, VERSION = "LED Wrestling", "1.4.0"
+    NAME, VERSION = "LED Wrestling", "1.5.0"
     CHANNELS = {
         "player": "Player volume", "rival": "Opponent volume",
         "choice": "Choice volume", "beat": "Beat volume",
@@ -149,7 +149,7 @@ class App(GameMenu, Shell):
         "standard": "Best win against the computer: by {} points",
         "challenge": "Best win in a challenging match: by {} points"}
     HINT = ("Arrows: walk   Space: reach, control   X: resist   C: release   "
-            "P: what now   F1: help")
+            "G: what now   F1: help")
 
     def __init__(self, **more):
         self.held: list[int] = []
@@ -244,8 +244,10 @@ class App(GameMenu, Shell):
     # ---- keys ------------------------------------------------------------
     def game_key(self, key):
         g = self.game
-        ask = {pygame.K_s: self.score_text, pygame.K_l: self.place_text,
-               pygame.K_e: self.energy_text, pygame.K_p: self.legal_text,
+        ask = {pygame.K_s: self.score_text, pygame.K_d: self.place_text,
+               pygame.K_l: self.place_text,
+               pygame.K_e: self.energy_text, pygame.K_g: self.legal_text,
+               pygame.K_p: self.legal_text,
                pygame.K_t: self.clock_text, pygame.K_k: self.numbers_text}
         if key in ask:
             self.say(ask[key]())

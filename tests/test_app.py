@@ -117,10 +117,13 @@ def test_asking_never_changes_the_match(app):
     app.game.balance = -2
     app.game.sides[1].choice = CONTROL
     words = {pygame.K_s: "You 0, Granite Joe 0. Period 1 of 2.",
-             pygame.K_l: "Granite Joe: 1 column right. In reach.",
+             pygame.K_d: "Granite Joe: 1 column right. In reach.",
+            pygame.K_l: "Granite Joe: 1 column right. In reach.",
              pygame.K_e: "Your energy: 100 of 100. Granite Joe: 100. "
                          "Balance: 2 for Granite Joe.",
-             pygame.K_p: "The contest. They chose control. Space is "
+             pygame.K_g: "The contest. They chose control. Space is "
+                         "control, X is resist, C is release.",
+            pygame.K_p: "The contest. They chose control. Space is "
                          "control, X is resist, C is release.",
              pygame.K_t: "90 seconds left.",
              pygame.K_k: "You: 0 takedowns"}

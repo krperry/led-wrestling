@@ -54,12 +54,12 @@ These work at any time, and never change the match:
 | Key | What it tells |
 |---|---|
 | S | Score and period |
-| L | Where your opponent is, and whether you can reach them |
+| D | Where your opponent is, and whether you can reach them |
 | E | Energy, and the balance, or the hold and the grip |
-| P | What is going on, what was chosen, and which keys do something now |
+| G | What is going on, what was chosen, and which keys do something now |
 | T | Time left |
 | K | Numbers of this match |
-| Backspace | The last message again |
+| Backspace, or Grave (`) | The last message again |
 | F1 | What to do now. Press it again for the full help page. |
 | Escape | Stop the match and open the game menu |
 

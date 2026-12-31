@@ -3,6 +3,16 @@
 The version is in `main.py` and `pyproject.toml`, and a test checks that they
 match.
 
+## 1.5.0, 31 December 2026
+
+- Grave, the key above Tab, says the last message again. Backspace still does
+  it too.
+- Some keys moved, so that your left hand reaches them while your right hand
+  is on the arrow keys.
+- D tells where your opponent is, in place of L. G tells what is going on and
+  what you can do, in place of P.
+- The old keys still work.
+
 ## 1.4.0, 31 December 2026
 
 - **Game controllers are now off until you turn them on.** If you play with a

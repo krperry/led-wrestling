@@ -16,6 +16,7 @@ from typing import Any, Callable
 
 import pygame
 
+import dialog
 import gamepad
 import gamepad_keys
 import sounds
@@ -503,7 +504,7 @@ class Shell:
             self.show_help()
             return
         self.tip = ""
-        if key == pygame.K_BACKSPACE:
+        if key in dialog.AGAIN:
             self.say(self.message)
         elif self.page != "game":
             self.menu_key(key)
@@ -844,9 +845,9 @@ class Shell:
             self.running = False
         elif event.type == pygame.KEYDOWN:
             if not event.mod & pygame.KMOD_ALT:   # Alt+F4, Alt+Tab
-                self.key(event.key)
+                self.key(dialog.key_of(event))
         elif event.type == pygame.KEYUP:
-            self.key_up(event.key)
+            self.key_up(dialog.key_of(event))
         elif event.type == pygame.MOUSEBUTTONDOWN:
             if event.button == 1:
                 self.click(event.pos)
